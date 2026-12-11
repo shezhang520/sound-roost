@@ -1,0 +1,20 @@
+{
+  "format": "tongpin-plugin-v2",
+  "runtime": "tongpin-worker-v1",
+  "id": "org.example.hello",
+  "version": "1.0.0",
+  "name": "问候与计数机器人",
+  "description": "演示自定义指令、持久存储和定时任务。",
+  "author": "Tongpin Community",
+  "license": "MIT",
+  "entry": "main.js",
+  "permissions": {
+    "chat": true,
+    "storage": true
+  },
+  "commands": [
+    "!hello",
+    "!count"
+  ],
+  "messageMode": "commands"
+}

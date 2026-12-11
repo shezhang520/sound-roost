@@ -1,0 +1,10 @@
+using System;using System.IO;using System.Collections.Generic;using System.Web.Script.Serialization;
+static class NativeText {
+ public static string Language="zh-CN";
+ static Dictionary<string,string[]> words=new JavaScriptSerializer().Deserialize<Dictionary<string,string[]>>(NATIVE_TRANSLATION_DATA);
+ public static string Tr(string text){string[] row;if(Language!="zh-CN"&&words.TryGetValue(text,out row))return row[Language=="en"?0:1];return text;}
+ public static void Load(string file){try{var value=new JavaScriptSerializer().Deserialize<Dictionary<string,string>>(File.ReadAllText(file));if(value["language"]=="zh-CN"||value["language"]=="en"||value["language"]=="ja")Language=value["language"];}catch{}}
+ [System.Runtime.InteropServices.DllImport("kernel32.dll")]static extern ushort GetUserDefaultUILanguage();
+ public static string SystemLanguage(){try{return System.Globalization.CultureInfo.GetCultureInfo((int)GetUserDefaultUILanguage()).Name;}catch{return System.Globalization.CultureInfo.CurrentUICulture.Name;}}
+ public static void Initialize(bool server){string system=SystemLanguage().ToLowerInvariant();Language=system.StartsWith("zh")?"zh-CN":system.StartsWith("ja")?"ja":"en";string supplied=Environment.GetEnvironmentVariable("TONGPIN_UI_LANGUAGE");if(supplied=="zh-CN"||supplied=="en"||supplied=="ja"){Language=supplied;return;}string home=Environment.GetEnvironmentVariable("TONGPIN_HOME"),basePath=String.IsNullOrEmpty(home)?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),server?"TongpinServer":"Tongpin"):Path.Combine(home,"data");if(server){try{var pointer=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(basePath,"server-home.json")));basePath=(string)pointer["root"];}catch{string adjacent=Path.Combine(Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath),"Mainserver");basePath=Directory.Exists(adjacent)?adjacent:Path.Combine(basePath,"Mainserver");}}Load(Path.Combine(basePath,"language.json"));}
+}

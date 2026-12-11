@@ -1,0 +1,44 @@
+{
+  "format": "tongpin-plugin-v2",
+  "runtime": "tongpin-worker-v1",
+  "id": "org.tongpin.example.assistant",
+  "version": "1.0.0",
+  "name": "助手接口演示",
+  "license": "GPL-3.0-only",
+  "description": "展示自定义页面和私密配置，不调用真实AI。",
+  "entry": "main.js",
+  "messageMode": "commands",
+  "commands": [
+    "!ask"
+  ],
+  "commandAccess": {
+    "!ask": "request"
+  },
+  "permissions": {
+    "chat": true,
+    "settings": true
+  },
+  "privatePanel": {
+    "fields": [
+      {
+        "key": "prefix",
+        "type": "text",
+        "label": "回复前缀"
+      }
+    ]
+  },
+  "panel": {
+    "entry": "panel.html",
+    "title": "助手配置示例",
+    "actions": [
+      {
+        "id": "state",
+        "access": "configure"
+      },
+      {
+        "id": "save",
+        "access": "configure"
+      }
+    ]
+  }
+}

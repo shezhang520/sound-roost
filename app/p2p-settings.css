@@ -1,0 +1,83 @@
+.modal.p2p-settings-modal{
+ --line-panel-border:#394b3c;
+ --line-muted:#a3b5a3;
+ --line-pad:24px;
+ width:min(800px,100%);
+ padding:0;
+ background:#1c261e;
+ display:flex;
+ overflow:hidden;
+}
+.p2p-settings{min-width:0;width:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.p2p-settings-header{flex:none;display:flex;align-items:center;gap:12px;padding:18px calc(var(--line-pad) + 32px) 17px var(--line-pad);border-bottom:1px solid var(--line-panel-border)}
+.p2p-settings-mark{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #56704c;background:#344a34;color:var(--lime)}
+.p2p-settings-header h2{margin:0;line-height:1.25;font-size:20px;font-weight:650;letter-spacing:.01em}
+.p2p-settings-header p{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--line-muted)}
+.p2p-editor-form{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.p2p-settings-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px var(--line-pad)}
+.p2p-editor-layout{display:grid;grid-template-columns:minmax(135px,190px) minmax(0,1fr);gap:14px;min-width:0;padding:0;margin:0;border:0}
+.p2p-rail{min-width:0;align-self:start;padding:8px;border:1px solid var(--line-panel-border);border-radius:11px;background:#172119}
+.p2p-rail-heading{display:flex;justify-content:space-between;align-items:center;padding:0 2px 4px 6px;font-size:12px;color:#d2e0d0}
+.p2p-rail-heading .icon-btn,.p2p-edit-actions .icon-btn,.p2p-local-address .icon-btn{width:28px;height:28px;display:grid;place-items:center;color:#abc2a9;flex:none}
+.p2p-rail-heading .icon-btn:hover,.p2p-local-address .icon-btn:hover{background:#344832;color:#ddedd9}
+.p2p-route-list{display:grid;gap:4px;max-height:332px;overflow:auto}
+.p2p-route-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 6px;border-radius:8px;border:1px solid transparent;text-align:left;color:#afc3ad;min-width:0}
+.p2p-route-row:hover{background:#27382a}
+.p2p-route-row[aria-pressed=true]{background:#2d4230;border-color:#56704e;color:#c5e7b5}
+.p2p-route-row strong,.p2p-route-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2p-route-row strong{font-size:12px;color:#e3ecdF;font-weight:650}
+.p2p-route-row small{font-size:10px;color:var(--line-muted);margin-top:3px}
+.p2p-route-default{color:#bce69e}
+.p2p-settings .p2p-route-select{display:none}
+.p2p-editor{min-width:0;padding:13px;display:grid;gap:10px;border-radius:12px;border:1px solid var(--line-panel-border);background:#18221a}
+.p2p-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.p2p-settings label{min-width:0;margin:0;font-size:12px}
+.p2p-settings label>small{color:var(--line-muted);font-size:10px}
+.p2p-edit-fields input:not([type=checkbox]),.p2p-settings select{height:36px;margin-top:6px;font-size:13px}
+.p2p-edit-fields .p2p-edit-wide{grid-column:1/-1}
+.p2p-settings label.p2p-check-label{display:flex;align-items:center;gap:7px}
+.p2p-settings label.p2p-check-label input{margin:0;flex:none;width:14px;height:14px;padding:0}
+.p2p-local-origin{min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:8px 10px;border-radius:8px;background:#213125}
+.p2p-local-origin>div{min-width:0}
+.p2p-local-title,.p2p-local-address{display:flex;align-items:center;gap:7px;min-width:0}
+.p2p-local-title strong{font-size:12px;color:#d5e5d0}
+.p2p-local-title small,.p2p-legacy-note{color:var(--line-muted);font-size:10px}
+.p2p-local-address code{font-size:12px;color:#cae7bd;overflow-wrap:anywhere}
+.p2p-start-origin.button{min-height:30px;padding:4px 8px;margin:0;font-size:11px}
+.p2p-legacy-note{flex-basis:100%}
+.p2p-illustrated-guide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;border:1px solid #5d7b51;border-radius:8px;padding:8px 10px;background:#2b402d;color:#c9ebba}
+.p2p-illustrated-guide:hover{background:#344e35;border-color:#87aa74}
+.p2p-illustrated-guide strong,.p2p-illustrated-guide small{display:block;overflow-wrap:anywhere}
+.p2p-illustrated-guide strong{font-size:12px}
+.p2p-illustrated-guide small{color:#bdcdb7;font-size:10px;margin-top:2px}
+.p2p-settings details.p2p-guide{margin:0;background:#1d2b21;border:1px solid var(--line-panel-border);padding:7px 9px;font-size:11px}
+.p2p-settings .p2p-guide summary{gap:6px}
+.p2p-settings .p2p-guide li code{overflow-wrap:anywhere}
+.p2p-edit-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.p2p-default-button{display:inline-flex;align-items:center;gap:5px;color:#bcdab1;font-size:11px;padding:4px 6px;border-radius:6px}
+button.p2p-default-button:hover:not(:disabled){background:#2a3d2a}
+.p2p-edit-actions .p2p-delete-line:hover{background:#442d2b;color:#ffbbae}
+.p2p-settings-footer{display:flex;justify-content:space-between;gap:8px;flex:none;padding:12px var(--line-pad);border-top:1px solid var(--line-panel-border);background:#1e2920}
+.p2p-settings-footer .button{min-height:38px;padding:7px 13px;margin:0;white-space:nowrap}
+.p2p-settings-loading,.p2p-editor-empty{padding:14px var(--line-pad);color:var(--line-muted);font-size:13px}
+.p2p-save-error{margin:9px 0 0}
+.channel-network-extra .p2p-pick{margin:0;padding:9px;border-color:#3d5541;background:#202e22}
+.channel-network-extra .p2p-pick p{margin:0;color:#b8c9b7;font-size:12px;line-height:1.55}
+.channel-network-extra .p2p-picked-endpoint{font-size:11px}
+.channel-network-extra .p2p-actions .button,.channel-network-extra .p2p-retry-create.button{min-height:29px;margin:0;padding:4px 8px;font-size:11px}
+.channel-network-extra .p2p-actions .text-button{margin:0;width:auto;font-size:11px}
+.channel-network-extra .p2p-retry-create{justify-self:start}
+@media(max-width:650px){
+ .modal.p2p-settings-modal{--line-pad:13px}
+ .p2p-editor-layout{grid-template-columns:1fr;gap:9px}
+ .p2p-rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+ .p2p-rail-heading{flex:1;min-width:110px;padding:0 0 0 4px}
+ .p2p-rail .p2p-route-list{display:none}
+ .p2p-settings .p2p-route-select{display:block;margin:0;flex:1;min-width:120px}
+}
+@media(max-width:400px){
+ .p2p-edit-fields{grid-template-columns:minmax(0,1fr)}
+ .p2p-settings-header{padding-block:13px}
+ .p2p-editor{padding:9px}
+ .p2p-settings .p2p-route-select{flex-basis:100%}
+}

@@ -1,0 +1,17 @@
+{
+  "format": "tongpin-robot-v1",
+  "runtime": "tongpin-actions-v1",
+  "id": "org.tongpin.welcome",
+  "version": "1.0.0",
+  "name": "问候规则示例",
+  "description": "兼容旧规则格式的简单问候示例；新开发请使用v2代码插件。",
+  "author": "shezhang520",
+  "license": "GPL-3.0-only",
+  "commands": [
+    {
+      "prefix": "!hello",
+      "action": "chat.reply",
+      "text": "你好，欢迎来到同频！"
+    }
+  ]
+}

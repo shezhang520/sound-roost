@@ -1,0 +1,5 @@
+'use client';
+import {tr as lt,getLanguage as uiLocale} from "../../lib/language.mjs";
+
+import {useEffect,useState} from 'react';import {ShieldCheck,Copy} from 'lucide-react';
+export function SecurityPanel({onMessage}:{onMessage:(message:string)=>void}){const[info,setInfo]=useState<any>(null);useEffect(()=>{void window.tongpin?.securityInfo().then(setInfo).catch(()=>{})},[]);return <section className="connection-security"><strong><ShieldCheck size={18}/>{lt("连接安全")}</strong><p>{lt("客户端校验邀请码里的服务器证书指纹，账号连接使用一次性身份签名。设备管理命令只接受服务器授权结果，不接受其他成员伪造的命令。")}</p>{info&&<><label>{lt("当前服务器证书指纹")}<code>{info.serverFingerprint?.match(/.{1,8}/g)?.join(' ')}</code></label><button className="text-button" onClick={()=>{void navigator.clipboard.writeText(info.serverFingerprint).then(()=>onMessage(lt("服务器身份指纹已复制")))}}><Copy size={14}/>{lt("复制并与房主核对")}</button></>}<p>{lt("有成员受到设备限制时，媒体切换到服务器可执行权限检查的加密中转。解除限制不会自动开启麦克风、摄像头或共享。")}</p><small>{lt("P2P 使用 WebRTC 加密；中转使用 TLS 加密。中转服务器可以访问承载的媒体和文件，这还不是对服务器不可见的端到端加密。")}</small></section>}

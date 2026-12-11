@@ -1,0 +1,6 @@
+import {FriendDirectory} from './friend-directory.mjs';import {readFileSync,writeFileSync,existsSync} from 'node:fs';import path from 'node:path';import {isIP} from 'node:net';
+async function main(){
+const root=path.dirname(process.argv[1]),file=path.join(root,'联络服务设置.json');if(!existsSync(file))writeFileSync(file,JSON.stringify({listenPort:4790,publicAddress:'127.0.0.1',publicPort:4790},null,2));const settings=JSON.parse(readFileSync(file,'utf8'));if(![settings.listenPort,settings.publicPort].every(p=>Number.isInteger(p)&&p>=1&&p<=65535))throw Error('监听端口与外部端口必须是1–65535的整数');if(typeof settings.publicAddress!=='string'||(!isIP(settings.publicAddress)&&!/^([a-z0-9][a-z0-9.-]{0,251}[a-z0-9]|[a-z0-9])$/i.test(settings.publicAddress)))throw Error('映射入口只填写域名或IP，不包含http、路径或端口');const service=await new FriendDirectory({dataDir:path.join(root,'directory-data'),port:settings.listenPort}).start();const code=service.code(settings.publicAddress,settings.publicPort);writeFileSync(path.join(root,'客户端联络连接码.txt'),code);console.log('同频好友联络服务已运行，监听 TCP '+service.port+'。\n映射目标是本机此端口；公网入口请修改“联络服务设置.json”。\n将“客户端联络连接码.txt”发给朋友，双方填入同频好友设置。\n此服务只交换已确认好友的状态和房间地址，不转发媒体。');for(const signal of['SIGINT','SIGTERM'])process.on(signal,async()=>{await service.close();process.exit(0)});
+
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});

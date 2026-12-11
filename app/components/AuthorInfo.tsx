@@ -1,0 +1,4 @@
+'use client';
+import {tr as lt,getLanguage as uiLocale} from "../../lib/language.mjs";
+
+export function AuthorInfo(){return <section className="author-info"><h3>{lt("关于作者")}</h3><p className="author-credit">{lt("此软件由园丁社长与 ChatGPT 联合制作。")}</p><dl><div><dt>{lt("哔哩哔哩")}</dt><dd><a href="https://space.bilibili.com/397444985?spm_id_from=333.1007.0.0" target="_blank" rel="noreferrer"><span translate="no">园丁社长</span> ↗</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/shezhang520" target="_blank" rel="noreferrer"><span translate="no">shezhang520</span> ↗</a></dd></div><div><dt>{lt("电子邮箱")}</dt><dd><a href="mailto:shezhang520@outlook.com" translate="no">shezhang520@outlook.com</a></dd></div></dl><details className="license-notice"><summary>GPL-3.0-only · {lt("开源许可")}</summary><p>© 2026 {lt("园丁社长")} / shezhang520<br/>{lt("允许依许可修改和再分发；软件按现状提供，不作担保。")}</p><a href="/license.txt" target="_blank" rel="noreferrer">{lt("查看完整许可证")} ↗</a></details></section>}

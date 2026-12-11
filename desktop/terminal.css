@@ -1,0 +1,44 @@
+.terminal-locked {
+ min-height: 100vh;
+ display: grid;
+ place-items: center;
+ padding: 24px;
+}
+.terminal-locked section { max-width: 440px; }
+.terminal-login .primary { width: 100%; }
+.terminal-startup {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 14px 24px;
+ padding: 14px 16px;
+ margin-bottom: 18px;
+}
+.terminal-startup-copy { flex: 1 1 230px; min-width: 0; }
+.terminal-startup-copy p { margin: 5px 0 0; overflow-wrap: anywhere; }
+.terminal-startup .actions { flex-wrap: wrap; margin: 0; }
+.terminal-startup .actions .btn { white-space: nowrap; }
+.terminal-service-options {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px 18px;
+ margin-top: 10px;
+}
+.terminal-service-options label {
+ display: inline-flex;
+ align-items: center;
+ gap: 7px;
+ cursor: pointer;
+}
+.terminal-service-options input { accent-color: #bdeb8f; }
+.terminal-remote {
+ max-width: 780px;
+ margin-top: 20px;
+}
+.terminal-remote:not(.card) { padding-top: 18px; border-top: 1px solid #3a4a32; }
+.terminal-remote form { margin-top: 16px; }
+.terminal-advanced { margin-block: 14px; }
+.terminal-local-port { margin-top: 16px; }
+.terminal-local-port form { margin-top: 12px; max-width: 320px; }
+.terminal-panel-url a { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }

@@ -1,0 +1,13 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {HardDrive,RefreshCw,ShieldCheck,Trash2,Wifi} from 'lucide-react';
+import {tr as lt} from '../../lib/language.mjs';
+const size=(bytes:number)=>bytes>=1073741824?(bytes/1073741824).toFixed(2)+' GB':(bytes/1048576).toFixed(1)+' MB';
+export function MaintenancePanel({onMessage}:{onMessage:(message:string)=>void}){
+ const [value,setValue]=useState<any>(null),[busy,setBusy]=useState(false);const api=()=>window.tongpin as any;
+ useEffect(()=>{let canceled=false;const update=()=>void api()?.maintenanceInfo().then((v:any)=>{if(!canceled)setValue(v)}).catch(()=>{});update();const timer=setInterval(update,3000);return()=>{canceled=true;clearInterval(timer)}},[]);
+ async function run(clean=false){setBusy(true);try{const next=await api().maintenanceScan({clean});setValue(next);if(clean)onMessage(lt('清理完成，已释放 {0}',size(next.result?.freed||0)))}catch(error){onMessage((error as Error).message)}finally{setBusy(false)}}
+ const result=value?.result,reclaimable=Math.max(0,(result?.runtimes?.reclaimable||0)+(result?.downloads?.bytes||0)+(result?.backups?.bytes||0)-(result?.freed||0)),running=busy||value?.busy;
+ return <section className="maintenance-panel"><header><span><HardDrive size={19}/></span><div><h3>{lt('启动检查与清理')}</h3><p>{lt('把空间留给重要的东西。')}</p></div><ShieldCheck size={18}/></header><label className="maintenance-toggle"><span><strong>{lt('启动时自动清理')}</strong><small>{lt('检查网络，清理闲置旧环境和过期临时下载。')}</small></span><input type="checkbox" checked={value?.automatic!==false} disabled={running||!value} onChange={async e=>{try{setValue(await api().maintenanceConfigure({automatic:e.target.checked}))}catch(error){onMessage((error as Error).message)}}}/></label>
+ <div className="maintenance-metrics"><div><small>{lt('可清理空间')}</small><strong>{result?size(reclaimable):'—'}</strong></div><div><small>{lt('上次释放')}</small><strong>{size(value?.lastFreed||0)}</strong></div></div><div className="maintenance-network"><Wifi size={16}/><span>{running?lt('正在检查…'):result?.network?lt(result.network.message):lt('等待启动检查')}</span></div>{result?.network?.localBusyMs>50&&<p>{lt('检测到本机忙碌，播放与网络延迟可能受影响。')}</p>}{result?.error&&<p role="status">{lt(result.error)}</p>}<div className="maintenance-actions"><button className="button outline" disabled={running} onClick={()=>void run(false)}><RefreshCw size={15}/>{lt('重新检查')}</button><button className="button" disabled={running||!result||!reclaimable} onClick={()=>void run(true)}><Trash2 size={15}/>{lt('清理残留')}</button></div><small className="maintenance-protected">{lt('保留当前和上一版环境；跳过正在使用的文件。账号、频道、聊天记录、插件和登录资料不会清除。')}</small>{result&&<small className="maintenance-checked">{lt('上次检查')}: {new Date(result.checked).toLocaleString()}</small>}</section>
+}

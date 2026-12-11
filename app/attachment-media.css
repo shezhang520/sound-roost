@@ -1,0 +1,87 @@
+.chat-link{color:#c4eca7;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.chat-link:hover{color:#e2ffc6}
+.chat-link-preview{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:9px;padding:8px;background:#1c2b24;border:1px solid #415747;border-radius:9px;color:#cfe5c5;max-width:100%}
+.chat-link-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:7px;background:#304638;color:#c6ecac}
+.chat-link-preview a{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:650;overflow-wrap:anywhere}
+.chat-link-preview a svg{flex:none}
+.chat-link-preview small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:10px;color:#b3c6b4;margin-top:4px;line-height:1.45}
+.chat-link-preview .text-button{padding:4px 3px;white-space:nowrap;font-size:9px}
+.attachment .attachment-image{position:relative;display:grid;place-items:center;min-height:65px;max-height:175px;border-radius:8px;background:#14231b;color:#b5ccad}
+.attachment .attachment-image img{display:block;max-height:165px;max-width:100%;object-fit:contain}
+.attachment .attachment-image.for-video{aspect-ratio:16/9;max-height:150px}
+.attachment .attachment-image:hover{background:#213529}
+.attachment-preview-placeholder{display:grid;justify-items:center;gap:5px;font-size:10px;padding:13px}
+.attachment-preview-play{display:grid;place-items:center;position:absolute;left:50%;top:50%;translate:-50% -50%;width:32px;height:32px;background:#111d17df;color:#e2f1db;border:1px solid #8cab79;border-radius:50%}
+.attachment-image:has(.attachment-preview-placeholder) .attachment-preview-play{display:none}
+.attachment-friend-backdrop{position:fixed;z-index:180;inset:0;display:grid;place-items:center;padding:14px;background:#08100dd4;backdrop-filter:blur(3px)}
+.modal.attachment-viewer-modal{width:min(1060px,calc(100vw - 32px));max-width:none;padding:0;max-height:calc(100dvh - 28px);overflow:auto;border-radius:17px;background:#19251f;border-color:#405547}
+.attachment-viewer{--attachment-line:#304439;color:#e5ede5;min-width:0}
+.attachment-viewer>header{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:3px 12px;padding:16px 58px 13px 19px;background:#1f2e25;border-bottom:1px solid var(--attachment-line)}
+.attachment-viewer>header>span{color:#adcca7;font-size:11px}
+.attachment-viewer>header h2{grid-column:1;grid-row:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;font-size:15px;margin:0}
+.attachment-gallery{grid-column:2;grid-row:1 / 3;display:flex;align-items:center;gap:8px;color:#bfd3bc;font-size:11px}
+.attachment-image-workspace{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+.attachment-image-workspace.has-tools{grid-template-columns:minmax(0,1fr) minmax(195px,250px)}
+.attachment-image-stage{position:relative;min-width:0;min-height:min(360px,52vh);max-height:62dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1f3027 0%,#111a15 74%)}
+.attachment-image-paper{position:absolute;transform:translate(-50%,-50%);isolation:isolate}
+.attachment-image-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;box-shadow:0 14px 50px #0004}
+.attachment-image-stage.panning canvas{cursor:grabbing}
+.attachment-image-stage.editing:not(.panning) canvas{cursor:crosshair}
+.attachment-crop-outline{position:absolute;pointer-events:none;border:1px dashed #fff;box-shadow:0 0 0 3000px #0a140d94;z-index:1}
+.attachment-viewer .attachment-video-frame.media-frame{background:#0d1713;min-height:245px;height:min(61dvh,650px)}
+.attachment-video-frame>video{display:block;width:100%;height:100%;object-fit:contain}
+.attachment-viewer-state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:20px;text-align:center;font-size:12px;color:#c1ddbd;pointer-events:none}
+.attachment-viewer-state button{pointer-events:auto}
+.attachment-tool{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:7px;color:#c8dfc5}
+.attachment-tool:not(:disabled):hover,.attachment-tool:focus-visible{background:#35503c;color:#edffdf}
+.attachment-tool[aria-pressed=true]{color:#d8fac2;background:#394f38;box-shadow:inset 0 0 0 1px #8ca7797a}
+.attachment-tool:disabled{opacity:.35}
+.attachment-image-tools{min-width:0;max-height:62dvh;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:8px;background:#223229;border-left:1px solid var(--attachment-line);padding:14px}
+.attachment-image-tools header,.attachment-viewer-actions,.attachment-zoom,.attachment-edit-actions{display:flex;align-items:center;gap:6px}
+.attachment-image-tools header{justify-content:space-between;color:#d9eecf}
+.attachment-image-tools p,.attachment-image-tools label,.attachment-image-tools output,.attachment-image-tools textarea{font-size:11px;color:#c5d6c5;line-height:1.45}
+.attachment-image-tools select,.attachment-image-tools textarea,.attachment-image-tools output{display:block;width:100%;padding:7px;border:1px solid #485d4d;border-radius:6px;background:#15231b;margin-top:4px}
+.attachment-image-tools textarea{min-height:48px;max-height:180px;resize:vertical}
+.attachment-image-tools output{max-height:150px;overflow:auto;white-space:pre-wrap}
+.attachment-edit-actions{gap:8px}
+.attachment-progress{display:flex;align-items:center;gap:7px}
+.attachment-viewer-note{display:block;padding:5px 17px;color:#cbe3bb}
+.attachment-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 16px;background:#1f2e25;border-top:1px solid var(--attachment-line);font-size:11px;color:#c7d6c4}
+.attachment-viewer-footer .button{padding:7px 10px;min-height:31px;white-space:nowrap}
+.attachment-zoom span{min-width:36px;text-align:center}
+.attachment-editor{background:#19261f;border-top:1px solid var(--attachment-line);padding:8px 14px}
+.attachment-editor-options,.attachment-editor-tools,.attachment-editor-confirm,.attachment-mark-tools,.attachment-ink-palette,.attachment-ink-sizes,.attachment-editor-text{display:flex;align-items:center;gap:6px}
+.attachment-editor-options{gap:14px;margin-bottom:8px}
+.attachment-editor-tools{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.attachment-ink-palette{border-left:1px solid #3a4b3b;padding-left:12px}
+.attachment-ink-palette button,.attachment-ink-sizes button{display:grid;place-items:center;width:27px;height:27px;border-radius:6px;border:1px solid transparent;color:#c6d7c3}
+.attachment-ink-palette button i{width:16px;height:16px;border-radius:4px;box-shadow:0 0 0 1px #e8f3e023}
+.attachment-ink-sizes button i{border-radius:50%;background:currentColor}
+.attachment-ink-palette button[aria-pressed=true],.attachment-ink-sizes button[aria-pressed=true]{border-color:#788f6c;background:#344735}
+.attachment-editor-done{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:32px;border-radius:7px;color:#1d3218;background:#bee99c;font-size:12px;font-weight:650;white-space:nowrap}
+.attachment-editor-done:hover{background:#d3f4b8}
+.attachment-editor-text{margin-bottom:8px}
+.attachment-editor-text input{min-width:80px;flex:1;padding:7px 10px;border:1px solid #51664b;border-radius:7px;background:#121d17;color:#eef6e7}
+.attachment-feedback{position:absolute;z-index:12;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);padding:9px 14px;border:1px solid #67815a;border-radius:11px;background:#293e2cf4;color:#effbe7;box-shadow:0 8px 24px #0004;font-size:12px;pointer-events:none}
+.attachment-viewer{position:relative}
+.attachment-forward-layer{position:absolute;inset:0;display:grid;place-items:center;background:#0c1712bb;z-index:13;padding:14px}
+.attachment-forward{width:min(100%,390px);max-height:100%;overflow:auto;padding:16px;border:1px solid #546c50;border-radius:15px;background:#1c2a21;box-shadow:0 16px 44px #0009;display:grid;gap:10px}
+.attachment-forward header{display:flex;align-items:center;gap:11px;color:#bfe7a8}
+.attachment-forward header>div{min-width:0}
+.attachment-forward h2{font-size:16px;margin:0;color:#ebf5e8}
+.attachment-forward p{margin:3px 0 0;color:#acbea9;font-size:12px}
+.attachment-forward header p{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.attachment-forward-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#121e17;border-radius:8px}
+.attachment-forward-tabs button{padding:6px;border-radius:6px;color:#b5c7b1;font-size:12px}
+.attachment-forward-tabs button[aria-pressed=true]{background:#354c37;color:#e2f7d6}
+.attachment-forward input,.attachment-forward select{width:100%;min-height:32px;border:1px solid #4d634a;border-radius:7px;padding:5px 8px;background:#142118;color:#e3f2de;font:inherit}
+.attachment-forward label{display:grid;gap:4px;color:#b6ccb0;font-size:12px}
+.attachment-recipient-list{min-height:52px;max-height:20vh;overflow:auto;display:grid;align-content:start;gap:3px}
+.attachment-recipient-list button{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:5px 7px;color:#dbeed4;border-radius:7px;min-height:38px}
+.attachment-recipient-list button:hover,.attachment-recipient-list button[aria-pressed=true]{background:#355039}
+.attachment-recipient-list button>span{display:grid;place-items:center;width:25px;height:25px;border-radius:6px;background:#425e47;color:#d7eacd;font-size:14px}
+.attachment-recipient-list button>strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attachment-recipient-list small{font-size:10px;color:#b8cbb8}
+.attachment-forward footer{display:flex;justify-content:flex-end;gap:7px}
+.attachment-forward .attachment-forward-error{color:#ffc5ab}
+@media(max-width:570px){.attachment-image-workspace.has-tools{grid-template-columns:minmax(0,1fr)}.attachment-image-tools{border-left:0;border-top:1px solid var(--attachment-line);max-height:32dvh}.attachment-image-stage{min-height:36dvh}.attachment-viewer-footer{flex-wrap:wrap;padding:6px 9px}.attachment-tool{width:27px;height:27px}.attachment-viewer .attachment-video-frame.media-frame{height:46dvh}}

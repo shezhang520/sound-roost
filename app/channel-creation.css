@@ -1,0 +1,226 @@
+/* The create form has its own scroll area so its actions stay available. */
+.modal.channel-create-modal{
+ --create-border:#394b3c;
+ --create-muted:#a2b2a1;
+ --create-pad:24px;
+ width:min(710px,100%);
+ padding:0;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ background:#1c261e;
+}
+.channel-create-header{
+ flex:none;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:19px calc(var(--create-pad) + 40px) 17px var(--create-pad);
+ border-bottom:1px solid var(--create-border);
+}
+.channel-create-mark{
+ display:grid;
+ place-items:center;
+ flex:none;
+ width:39px;
+ height:39px;
+ border:1px solid #56704c;
+ border-radius:12px;
+ background:#344a34;
+ color:var(--lime);
+}
+.channel-create-header h2{
+ margin:0;
+ font-size:20px;
+ font-weight:650;
+ line-height:1.25;
+ letter-spacing:.01em;
+}
+.channel-create-header .channel-dialog-tabs{
+ margin:0 0 0 auto;
+ width:max-content;
+ max-width:100%;
+}
+.channel-create-header .channel-dialog-tabs button{min-height:30px;padding:3px 9px;white-space:nowrap}
+.channel-create-form{
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+}
+.channel-create-scroll{
+ display:grid;
+ align-content:start;
+ gap:15px;
+ min-height:0;
+ overscroll-behavior:contain;
+ overflow:auto;
+ padding:18px var(--create-pad);
+}
+.channel-create-form label,
+.channel-create-form fieldset{
+ min-width:0;
+ margin:0;
+}
+.channel-create-form label{
+ font-size:12px;
+ line-height:1.4;
+}
+.channel-create-form label small{
+ color:var(--create-muted);
+ font-size:11px;
+}
+.channel-create-form label>input:not([type=radio]),
+.channel-create-form label>select,
+.channel-create-form .file-quota-fields input,
+.channel-create-form .file-quota-fields select{
+ height:37px;
+ margin-top:6px;
+ font-size:13px;
+}
+.channel-create-card{
+ min-width:0;
+ margin:0;
+ padding:13px;
+ border:1px solid var(--create-border);
+ border-radius:12px;
+ background:#18221a;
+}
+.channel-basics{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(105px,136px);
+ gap:13px 14px;
+}
+.channel-basics>label:nth-child(2)>small{display:block;margin:3px 0 -3px}
+.channel-description{grid-column:1/-1}
+.channel-network{
+ display:grid;
+ gap:11px;
+}
+.channel-network legend{
+ padding:0 5px;
+ color:#d6e4d2;
+ font-size:13px;
+ font-weight:650;
+}
+.channel-network-options{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+}
+.channel-create-form label.channel-network-choice{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ align-items:start;
+ gap:6px 8px;
+ position:relative;
+ padding:10px 22px 9px 9px;
+ min-height:64px;
+ border:1px solid #425544;
+ border-radius:10px;
+ background:#1e2a21;
+ cursor:pointer;
+}
+.channel-network-choice>input[type=radio]{
+ position:absolute;
+ right:8px;
+ top:9px;
+ margin:0;
+ padding:0;
+ width:12px;
+ height:12px;
+ accent-color:#b9ed96;
+}
+.channel-network-choice>svg{margin-top:1px;color:#adc4ab}
+.channel-network-choice strong,
+.channel-network-choice small{display:block}
+.channel-network-choice strong{color:#e2eadf;font-size:12px}
+.channel-create-form label.channel-network-choice small{margin:4px 0 0;font-size:10px;line-height:1.35}
+.channel-create-form label.channel-network-choice:hover{background:#26392a}
+.channel-create-form label.channel-network-choice.chosen{
+ border-color:#94b981;
+ background:#2b3e2d;
+}
+.channel-network-choice.chosen>svg{color:var(--lime)}
+.channel-network-extra{display:grid;gap:8px}
+.channel-network-extra>p{margin:0;color:var(--create-muted);font-size:11px;line-height:1.55}
+.channel-create-form .channel-port-fields{
+ margin:0;
+ padding:10px;
+ gap:8px;
+ background:#202f23;
+}
+.channel-create-form .channel-port-inputs{gap:9px 12px}
+.channel-port-help{display:flex;align-items:start;gap:6px;flex-direction:column;color:var(--create-muted);line-height:1.5}
+.channel-port-help small{font-size:11px}
+.channel-port-route{display:flex;flex-wrap:wrap;gap:6px}
+.channel-port-route code{
+ color:#c4e7b6;
+ padding:2px 6px;
+ border-radius:5px;
+ background:#18241b;
+ font-size:11px;
+}
+.modal details.channel-file-options{
+ padding:0;
+ margin:0;
+ border:1px solid var(--create-border);
+ border-radius:12px;
+ color:#dce7d8;
+ background:#18221a;
+}
+.channel-file-options>summary{
+ list-style:none;
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:10px;
+ min-height:51px;
+ padding:9px 13px;
+}
+.channel-file-options>summary::-webkit-details-marker{display:none}
+.channel-file-options>summary>svg{color:#b1c9ae}
+.channel-file-options>summary strong,
+.channel-file-options>summary small{display:block}
+.channel-file-options>summary strong{font-size:13px}
+.channel-file-options>summary small{color:var(--create-muted);font-size:11px;overflow-wrap:anywhere}
+.channel-file-options[open] .channel-file-chevron{rotate:180deg}
+.channel-file-fields{
+ border-top:1px solid var(--create-border);
+ padding:12px 13px;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:start;
+ gap:12px;
+}
+.channel-file-fields .channel-file-origin,
+.channel-file-fields .file-directory-field{grid-column:1/-1}
+.channel-file-fields .file-directory-field{margin:0}
+.channel-file-fields label small{display:block;margin:4px 0 0}
+.channel-file-fields .file-quota-fields legend{padding:0;color:#c0ceb5;font-size:12px;font-weight:400;margin:0}
+.channel-file-fields .file-quota-fields small{color:var(--create-muted);font-size:11px}
+.channel-file-fields .file-quota-fields>div{grid-template-columns:minmax(0,1fr) minmax(50px,72px)}
+.channel-create-footer{
+ display:flex;
+ justify-content:flex-end;
+ gap:9px;
+ border-top:1px solid var(--create-border);
+ background:#1e2920;
+ padding:12px var(--create-pad);
+ flex:none;
+}
+.channel-create-footer .button{min-height:38px;margin:0;padding:8px 14px;white-space:nowrap}
+@media(max-width:600px){
+ .modal.channel-create-modal{--create-pad:14px}
+ .channel-create-header{gap:9px}
+ .channel-create-scroll{padding-block:13px;gap:12px}
+ .channel-network-options{grid-template-columns:1fr;gap:6px}
+ .channel-create-form label.channel-network-choice{align-items:center;min-height:40px;padding:6px 26px 6px 9px}
+ .channel-network-choice>input[type=radio]{top:13px}
+ .channel-create-form label.channel-network-choice small{margin-top:1px}
+ .channel-file-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:380px){
+ .channel-create-header{flex-wrap:wrap}
+ .channel-create-header .channel-dialog-tabs{margin:0;width:100%;flex-basis:100%}
+}

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS local_p2p_room_lines (
+  room_id TEXT PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+  line_id TEXT NOT NULL
+);

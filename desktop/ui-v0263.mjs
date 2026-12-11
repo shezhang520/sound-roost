@@ -1,0 +1,9 @@
+import{DesktopService}from'./service.mjs';import{mkdtempSync,readFileSync,writeFileSync,rmSync}from'node:fs';import path from'node:path';import{spawn}from'node:child_process';
+const home=mkdtempSync(path.resolve('../../.t/ui263-')),s=new DesktopService({root:path.resolve('redist'),dataDir:home,port:0,listenHost:'127.0.0.1'});await s.startGateway();
+async function api(p,b){const r=await fetch(s.gatewayOrigin+'/api/'+p,{method:'POST',headers:{Origin:s.gatewayOrigin,'Content-Type':'application/json'},body:JSON.stringify(b)});const v=await r.json();if(!r.ok)throw Error(JSON.stringify(v));return v}
+await api('auth/register',{name:'体验房主',email:'preview@263.test',password:'test'});for(const name of['朋友的音乐客厅','周末游戏小队'])await api('rooms',{name,network_mode:'lan',max_members:12});
+await s.robotsInstall({package:readFileSync('../../outputs/同频音乐中心-2.0.0.tprobot','utf8')});await s.robotsInstall({package:readFileSync('../../outputs/问候与计数机器人-代码插件.tprobot','utf8')});
+const child=spawn(path.resolve('redist/ChatWindow.exe'),[s.gatewayOrigin,s.gatewayToken,home,String(process.pid),'--ui-test-status='+path.resolve('../.sites-runtime/v0263-ui-native.json')],{windowsHide:true,stdio:'ignore'});
+writeFileSync('../.sites-runtime/v0263-ui-state.json',JSON.stringify({url:s.gatewayOrigin,pid:process.pid,windowPid:child.pid,home}));console.log(JSON.stringify({url:s.gatewayOrigin,windowPid:child.pid}));let closing=false;
+async function close(){if(closing)return;closing=true;child.kill();await s.close();await new Promise(r=>setTimeout(r,500));try{rmSync(home,{recursive:true,force:true,maxRetries:5,retryDelay:100})}catch{}process.exit(0)}
+const request=s.gatewayRequest.bind(s);s.gatewayRequest=(req,res)=>{if(req.url==='/test/quit'){res.end('ok');setTimeout(close,30);return}return request(req,res)};for(const sig of['SIGINT','SIGTERM'])process.on(sig,close);

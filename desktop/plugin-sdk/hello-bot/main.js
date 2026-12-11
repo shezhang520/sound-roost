@@ -1,0 +1,1 @@
+tongpin.on('message',async e=>{if(e.text==='!hello')await tongpin.chat.send('你好，'+e.user.name+'！这是插件代码的回应。');if(e.text==='!count'){const count=(await tongpin.storage.get('count')||0)+1;await tongpin.storage.set('count',count);await tongpin.chat.send('计数：'+count)}});

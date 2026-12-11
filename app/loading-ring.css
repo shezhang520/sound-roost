@@ -1,0 +1,16 @@
+.loading-ring{
+ display:inline-block;
+ flex:none;
+ vertical-align:middle;
+ color:var(--loading-ring-ink,#b8ed89);
+ animation:loading-ring-turn 1.1s linear infinite;
+}
+.loading-ring__track{opacity:.22}
+.loading-ring__trail{opacity:.45}
+:is(.button:not(.outline,.destructive),.btn.primary,.channel-create-submit,.capture-start){
+ --loading-ring-ink:#253a22;
+}
+@keyframes loading-ring-turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){
+ .loading-ring{animation:none}
+}

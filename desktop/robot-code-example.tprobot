@@ -1,0 +1,28 @@
+{
+  "format": "tongpin-plugin-v2",
+  "runtime": "tongpin-worker-v1",
+  "id": "org.example.hello",
+  "version": "1.0.0",
+  "name": "问候与计数机器人",
+  "description": "演示自定义指令、持久存储和定时任务。",
+  "author": "Tongpin Community",
+  "license": "MIT",
+  "entry": "main.js",
+  "permissions": {
+    "chat": true,
+    "audio": false,
+    "storage": true,
+    "connector": false,
+    "files": false,
+    "network": []
+  },
+  "commands": [
+    "!hello",
+    "!count"
+  ],
+  "commandAccess": {},
+  "messageMode": "commands",
+  "files": {
+    "main.js": "tongpin.on('message',async e=>{if(e.text==='!hello')await tongpin.chat.send('你好，'+e.user.name+'！这是插件代码的回应。');if(e.text==='!count'){const count=(await tongpin.storage.get('count')||0)+1;await tongpin.storage.set('count',count);await tongpin.chat.send('计数：'+count)}});"
+  }
+}

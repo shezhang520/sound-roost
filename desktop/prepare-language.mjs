@@ -1,0 +1,4 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const catalog=JSON.parse(readFileSync('../lib/locales.json','utf8')),native={};for(const file of['StartupAnimation.cs','ChatWindow.cs','ChatAttachmentWindow.cs','AttachmentViewerWindow.cs','Launcher.cs','ServerLauncher.cs','NativeShell.cs','StartupRepair.cs','DesktopChrome.cs','CompanionWindow.cs']){const text=readFileSync(file,'utf8');for(const match of text.matchAll(/"(?:[^"\\]|\\.)*"/g))try{const value=JSON.parse(match[0]);if(catalog[value])native[value]=catalog[value]}catch{}}
+for(const key of ['正在检测本机网络…','正在清理闲置环境…','正在检查存储，自动清理已关闭…','部分检查需稍后处理，正在打开界面…','自检完成，正在打开界面…','文件资源管理器'])if(catalog[key])native[key]=catalog[key];
+const quoted=JSON.stringify(JSON.stringify(native)).replace(/\\u2028/g,'\\u2028');writeFileSync('NativeLanguage.generated.cs',readFileSync('NativeLanguage.cs','utf8').replace('NATIVE_TRANSLATION_DATA',quoted));console.log('Native language phrases:',Object.keys(native).length);

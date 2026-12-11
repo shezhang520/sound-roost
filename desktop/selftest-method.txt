@@ -1,0 +1,31 @@
+
+ static void SelfTest(string output){
+  Process p=null;try{
+   string home=Environment.GetEnvironmentVariable("TONGPIN_HOME")??Path.Combine(Path.GetTempPath(),"TongpinTest");
+   Directory.CreateDirectory(home);string runtime=Path.Combine(home,"runtime");Directory.CreateDirectory(runtime);
+   using(Stream input=Assembly.GetExecutingAssembly().GetManifestResourceStream("Tongpin.Payload"))
+   using(ZipArchive zip=new ZipArchive(input,ZipArchiveMode.Read)){
+    foreach(ZipArchiveEntry entry in zip.Entries){
+     string dest=Path.GetFullPath(Path.Combine(runtime,entry.FullName));if(!dest.StartsWith(Path.GetFullPath(runtime)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new Exception("Bad resource path");
+     Directory.CreateDirectory(Path.GetDirectoryName(dest));using(Stream src=entry.Open())using(Stream dst=File.Create(dest))src.CopyTo(dst);
+    }
+   }
+   string state=Path.Combine(home,"state.json");ProcessStartInfo start=new ProcessStartInfo(Path.Combine(runtime,"node.exe"),"\""+Path.Combine(runtime,"host.cjs")+"\" --status=\""+state+"\"");
+   start.WorkingDirectory=runtime;start.UseShellExecute=false;start.CreateNoWindow=true;start.EnvironmentVariables["TONGPIN_DATA"]=Path.Combine(home,"data");
+   p=Process.Start(start);
+   for(int i=0;i<120&&!File.Exists(state);i++){if(p.HasExited)throw new Exception("Service exited");Thread.Sleep(100);}
+   Dictionary<string,object> data=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(File.ReadAllText(state));
+   string address=(string)data["url"],secret=(string)data["token"];
+   using(WebClient client=new WebClient()){
+    string page=client.DownloadString(address),me=client.DownloadString(address+"/api/auth/me");
+    client.Headers["Content-Type"]="application/json";client.Headers["X-Tongpin-Token"]=secret;
+    string info=client.UploadString(address+"/desktop/rpc","{\"method\":\"info\",\"args\":[]}");
+    if(!page.Contains("desktop-bridge.js")||!me.Contains("\"user\":null")||!info.Contains("\"port\":3781"))throw new Exception("HTTP verification failed");
+    client.Headers["Content-Type"]="application/json";client.Headers["X-Tongpin-Token"]=secret;client.UploadString(address+"/desktop/quit","{}");
+   }
+   if(!p.WaitForExit(4000))throw new Exception("Shutdown timed out");
+   File.WriteAllText(output,"{\"pass\":true,\"checks\":[\"EXE payload extraction\",\"bundled service\",\"page and API\",\"port 3781\",\"clean shutdown\"]}");
+  }catch(Exception ex){File.WriteAllText(output,new JavaScriptSerializer().Serialize(new {pass=false,error=ex.ToString()}));}
+  finally{try{if(p!=null&&!p.HasExited)p.Kill();}catch{}}
+ }
+

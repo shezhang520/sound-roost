@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script>
+let worker,initialized=false,count=0,stamp=Date.now();
+addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(m?.type==='init'&&!initialized){initialized=true;try{const url=URL.createObjectURL(new Blob([m.code],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=event=>{if(Date.now()-stamp>1000){count=0;stamp=Date.now()}if(++count>120){worker.terminate();parent.postMessage({type:'fatal',error:'插件输出过于频繁'},'*');return}parent.postMessage(event.data,'*')};worker.onerror=event=>{worker.terminate();parent.postMessage({type:'fatal',error:(event.message||'插件启动失败')+' @ '+String(event.filename||'plugin')+':'+event.lineno+':'+event.colno},'*')}}catch(error){parent.postMessage({type:'fatal',error:error.message},'*')}return}worker?.postMessage(m)});
+parent.postMessage({type:'frameReady'},'*');
+</script>
